@@ -4,6 +4,7 @@ import { Page } from "@/components/Layout";
 import { COURSES, flatLessons, formatETB } from "@/data/courses";
 import { PACKAGES } from "@/data/site";
 import { useStore, setOrderStatus, setOverride, addChapter, updateChapter, deleteChapter, addLesson, updateLesson, deleteLesson } from "@/lib/store";
+import { AdminStudents, OrderDetails } from "@/components/AdminStudents";
 
 export const Route = createFileRoute("/admin")({
   staticData: { sitemap: false },
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/admin")({
   component: Admin,
 });
 
-const TABS = ["Orders", "Prices", "Chapters", "Videos & Notes"] as const;
+const TABS = ["Orders", "Students", "Prices", "Chapters", "Videos & Notes"] as const;
 
 function Admin() {
   const s = useStore();
@@ -56,16 +57,16 @@ function Admin() {
         </div>
 
         {tab === "Orders" && (
-          <ul className="mt-5 space-y-2">
+          <ul className="mt-5 space-y-3">
             {s.orders.length === 0 && <li className="text-sm text-muted-foreground">No orders yet.</li>}
             {s.orders.map((o) => (
               <li key={o.id} className="rounded-xl border bg-card p-4 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <b>{o.label}</b>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <b>{o.buyer?.name || "Student"} <span className="font-normal text-muted-foreground">· {o.buyer?.email} · {o.buyer?.phone}</span></b>
                   <span className="text-xs font-semibold uppercase">{o.status}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">{formatETB(o.amount)} · {o.method} · ref {o.ref} · {o.university} {o.program && `(${o.program})`} · screenshot: {o.file} · {new Date(o.at).toLocaleString()}</p>
-                <div className="mt-2 flex gap-2">
+                <OrderDetails o={o} />
+                <div className="mt-3 flex gap-2">
                   <button onClick={() => setOrderStatus(o.id, "approved")} disabled={o.status === "approved"} className="btn-primary disabled:opacity-50">Approve</button>
                   <button onClick={() => setOrderStatus(o.id, "rejected")} disabled={o.status === "rejected"} className="btn-outline disabled:opacity-50">Reject</button>
                 </div>
@@ -73,6 +74,8 @@ function Admin() {
             ))}
           </ul>
         )}
+
+        {tab === "Students" && <AdminStudents orders={s.orders} />}
 
         {tab === "Prices" && (
           <div className="mt-5 space-y-2">
