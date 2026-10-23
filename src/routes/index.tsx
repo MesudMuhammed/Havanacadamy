@@ -3,7 +3,7 @@ import { CheckCircle2, ChevronDown, ChevronRight } from "lucide-react";
 import { Page, PackageCard, CourseCard } from "@/components/Layout";
 import { COURSES } from "@/data/courses";
 import { PACKAGES, FAQS } from "@/data/site";
-import heroImg from "@/assets/hero.png";
+import heroImg from "@/assets/hero.webp";
 import amanAudio from "@/assets/aman-testimonial.mp3";
 import blalAudio from "@/assets/blal-testimonial.mp3";
 import hayatAudio from "@/assets/hayat-testimonial.mp3";
