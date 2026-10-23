@@ -4,7 +4,7 @@ import { CheckCircle2, Circle, ChevronLeft, ChevronRight, FileText, Video, Lock 
 import { Header } from "@/components/Layout";
 import { PaymentDialog } from "@/components/PaymentDialog";
 import { getCourse, flatLessons, toEmbedUrl } from "@/data/courses";
-import { useStore, toggleComplete, saveNote, openPayment, ownedCourses, useCourse } from "@/lib/store";
+import { useStore, toggleComplete, saveNote, openPayment, ownedCourses, useCourse, useFileUrl } from "@/lib/store";
 
 export const Route = createFileRoute("/learn/$courseId/$lessonId")({
   staticData: { sitemap: false },
@@ -35,6 +35,7 @@ function LessonView() {
   const [note, setNote] = useState("");
   const cur = all[idx];
   useEffect(() => { if (cur) setNote(notes[cur.lesson.id] ?? ""); }, [cur?.lesson.id, notes]);
+  const courseNoteUrl = useFileUrl(overrides.pdfs[courseId]);
   if (!cur) return <div className="p-10 text-center text-sm text-muted-foreground">{ready ? "This lesson was not found." : "Loading…"}</div>;
   const { lesson } = cur;
   const prev = all[idx - 1], next = all[idx + 1];
@@ -105,7 +106,7 @@ function LessonView() {
             </ul>
           )}
           {tab === "resources" && (() => {
-            const url = overrides.pdfs[courseId] ?? all.map((x) => overrides.pdfs[x.lesson.id] ?? x.lesson.pdfUrl).find(Boolean);
+            const url = courseNoteUrl;
             return (
               <div className="flex items-center gap-3 border-b px-4 py-4">
                 <FileText className="h-5 w-5 shrink-0 text-accent" />
