@@ -28,7 +28,7 @@ export function ProofButton({ path }: { path: string }) {
   );
 }
 
-const Row = ({ k, v }: { k: string; v?: string }) => (
+const Row = ({ k, v }: { k: string; v?: string | undefined }) => (
   <div className="flex gap-2 text-sm"><span className="w-32 shrink-0 text-muted-foreground">{k}</span><span className="min-w-0 break-words font-medium">{v || "—"}</span></div>
 );
 
