@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Page } from "@/components/Layout";
-import uat from "@/assets/blog-12.png.asset.json";
-import faq from "@/assets/blog-13.png.asset.json";
-import gpa from "@/assets/blog-14.png.asset.json";
-import trust from "@/assets/blog-15.png.asset.json";
+import uat from "@/assets/blog-12.png";
+import faq from "@/assets/blog-13.png";
+import gpa from "@/assets/blog-14.png";
+import trust from "@/assets/blog-15.png";
 
 const posts = [
   { img: uat.url, tag: "UAT", date: "Oct 2026", title: "How to apply for the UAT easily (2019 Batch)", text: "A step-by-step guide to creating your applicant account, saving your academic profile and choosing your program." },

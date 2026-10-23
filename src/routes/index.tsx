@@ -3,10 +3,10 @@ import { CheckCircle2, ChevronDown, ChevronRight } from "lucide-react";
 import { Page, PackageCard, CourseCard } from "@/components/Layout";
 import { COURSES } from "@/data/courses";
 import { PACKAGES, FAQS } from "@/data/site";
-import heroImg from "@/assets/hero.png.asset.json";
-import amanAudio from "@/assets/aman-testimonial.mp3.asset.json";
-import blalAudio from "@/assets/blal-testimonial.mp3.asset.json";
-import hayatAudio from "@/assets/hayat-testimonial.mp3.asset.json";
+import heroImg from "@/assets/hero.png";
+import amanAudio from "@/assets/aman-testimonial.mp3";
+import blalAudio from "@/assets/blal-testimonial.mp3";
+import hayatAudio from "@/assets/hayat-testimonial.mp3";
 import { AudioTestimonial } from "@/components/AudioTestimonial";
 
 export const Route = createFileRoute("/")({
