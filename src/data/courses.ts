@@ -176,6 +176,10 @@ export const COURSES: Course[] = [
 
 // Only the 7 Natural Freshman first-semester subjects are offered.
 for (let i = COURSES.length - 1; i >= 0; i--) if (!NATURAL_SEM1_IDS.includes(COURSES[i]!.id)) COURSES.splice(i, 1);
+for (const c of COURSES) {
+  const spec = VIDEO_SPECS[c.id];
+  if (spec) applySpec(c, spec, c.id === "general-physics" ? PHYSICS_VIDEOS : []);
+}
 
 export const getCourse = (id: string) => COURSES.find((c) => c.id === id);
 
