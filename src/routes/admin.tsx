@@ -30,13 +30,20 @@ function Admin() {
   const avail = COURSES.filter((c) => c.status === "available");
   const [cid, setCid] = useState(avail[0]!.id);
 
+  if (!s.ready)
+    return (
+      <Page>
+        <div className="py-20 text-center text-sm text-muted-foreground">Checking admin access…</div>
+      </Page>
+    );
+
   if (!s.admin)
     return (
       <Page>
         <div className="mx-auto max-w-sm px-4 py-20 text-center">
           <h1 className="font-display text-2xl font-bold">Admin</h1>
           <p className="mt-3 text-sm text-muted-foreground">This area is for admins only. Sign in with an admin account to review orders and edit course content.</p>
-          <Link to="/login" className="btn-primary mt-4 inline-block w-full">Sign in</Link>
+          <a href="/login?redirect=/admin" className="btn-primary mt-4 inline-block w-full">Sign in</a>
         </div>
       </Page>
     );

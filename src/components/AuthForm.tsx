@@ -39,7 +39,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               const { error } = await supabase.auth.signInWithPassword({ email, password });
               setBusy(false);
               if (error) return setMsg(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message);
-              nav({ to: "/dashboard" });
+              const back = new URLSearchParams(window.location.search).get("redirect");
+              if (back === "/admin") nav({ to: "/admin" });
+              else nav({ to: "/dashboard" });
             }
           }}
           className="space-y-4 rounded-xl border bg-card p-6 shadow-sm"
