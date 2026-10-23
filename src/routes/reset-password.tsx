@@ -25,9 +25,25 @@ function ResetPassword() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    // The recovery link lands here with #access_token=...&type=recovery in the URL hash.
-    const hash = window.location.hash;
-    setValid(hash.includes("type=recovery"));
+    const url = window.location.href;
+    if (url.includes("type=recovery") || url.includes("code=")) setValid(true);
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && session)) setValid(true);
+    });
+    const code = new URLSearchParams(window.location.search).get("code");
+    if (code) {
+      supabase.auth.exchangeCodeForSession(code).then(({ error }) => {
+        if (error) setValid(false);
+      });
+    }
+    const t = setTimeout(async () => {
+      const { data } = await supabase.auth.getSession();
+      setValid((v) => (v === true || data.session ? true : false));
+    }, 2500);
+    return () => {
+      sub.subscription.unsubscribe();
+      clearTimeout(t);
+    };
   }, []);
 
   return (
