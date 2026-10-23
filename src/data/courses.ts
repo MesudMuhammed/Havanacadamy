@@ -87,21 +87,46 @@ const PHYSICS_VIDEOS: string[][] = [
   ["https://youtu.be/-q_3hR2qwrc", "https://youtu.be/KKV0XL2OksI"],
 ];
 
-function physicsCourse(): Course {
-  const base = course("general-physics", "General Physics", "Freshman", 100);
-  const sid = "general-physics-s1";
-  base.subjects[0]!.chapters = PHYSICS_VIDEOS.map((parts, i) => {
+// Video list per course: a number = "Chapter N" with that many parts; a string = a named single video.
+type Spec = (number | string)[];
+const ch = (...parts: number[]): Spec => parts;
+
+const VIDEO_SPECS: Record<string, Spec> = {
+  "geography-ethiopia-horn": ch(1, 2, 1, 1, 2, 2, 2, 1),
+  "history-ethiopia-horn": ch(1, 2, 2, 2, 2, 2),
+  "communicative-english": [
+    "Introduction", "Modal with Infinitive & Present Perfect Tense", "Tense Part 1", "Tense Part 2", "Denotation and Connotation",
+  ],
+  "logic-critical-thinking": ["Introduction to Logic", 1, 2, 2, 2, 6, 2],
+  "general-psychology": ch(2, 3, 2, 2, 1, 2, 2, 1, 2, 1, 2),
+  "math-natural-science": ch(4, 3, 3, 3),
+  "general-physics": ch(1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1),
+};
+
+function applySpec(c: Course, spec: Spec, videos: string[][] = []): Course {
+  const sid = `${c.id}-s1`;
+  let n = 0;
+  c.subjects[0]!.chapters = spec.map((entry, i) => {
     const id = `${sid}-c${i + 1}`;
-    const lessons: Lesson[] = parts.map((url, j) => ({
+    if (typeof entry === "string") {
+      return { id, title: entry, lessons: [{ id: `${id}-l1`, title: entry, description: `${c.title}: ${entry}.`, duration: "Video" }] };
+    }
+    n++;
+    const num = n;
+    const lessons: Lesson[] = Array.from({ length: entry }, (_, j) => ({
       id: `${id}-l${j + 1}`,
-      title: `Chapter ${i + 1} — Part ${j + 1}`,
-      description: `General Physics chapter ${i + 1}, part ${j + 1}.`,
+      title: entry === 1 ? `Chapter ${num}` : `Chapter ${num} — Part ${j + 1}`,
+      description: `${c.title} chapter ${num}${entry === 1 ? "" : `, part ${j + 1}`}.`,
       duration: "Video",
-      videoUrl: url,
+      videoUrl: videos[num - 1]?.[j],
     }));
-    return { id, title: `Chapter ${i + 1}`, lessons };
+    return { id, title: `Chapter ${num}`, lessons };
   });
-  return base;
+  return c;
+}
+
+function physicsCourse(): Course {
+  return course("general-physics", "General Physics", "Freshman", 100);
 }
 
 // Accepts youtu.be / watch?v= / shorts / embed links or a raw ID; returns an embed URL, else the input.
