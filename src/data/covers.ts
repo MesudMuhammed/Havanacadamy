@@ -8,16 +8,16 @@ import history from "@/assets/history.jpg";
 import pkgNatural from "@/assets/package-natural.png";
 import logo from "@/assets/logo.png";
 
-export const LOGO_URL = logo.url;
+export const LOGO_URL = logo;
 
 // Cover image per course/package id.
 export const COVERS: Record<string, string> = {
-  "logic-critical-thinking": logic.url,
-  "general-psychology": psychology.url,
-  "math-natural-science": mathNatural.url,
-  "general-physics": physics.url,
-  "communicative-english": english.url,
-  "geography-ethiopia-horn": geography.url,
-  "history-ethiopia-horn": history.url,
-  "natural-freshman-first-semester": pkgNatural.url,
+  "logic-critical-thinking": logic,
+  "general-psychology": psychology,
+  "math-natural-science": mathNatural,
+  "general-physics": physics,
+  "communicative-english": english,
+  "geography-ethiopia-horn": geography,
+  "history-ethiopia-horn": history,
+  "natural-freshman-first-semester": pkgNatural,
 };

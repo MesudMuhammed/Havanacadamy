@@ -6,10 +6,10 @@ import gpa from "@/assets/blog-14.png";
 import trust from "@/assets/blog-15.png";
 
 const posts = [
-  { img: uat.url, tag: "UAT", date: "Oct 2026", title: "How to apply for the UAT easily (2019 Batch)", text: "A step-by-step guide to creating your applicant account, saving your academic profile and choosing your program." },
-  { img: faq.url, tag: "UAT", date: "Oct 2026", title: "UAT: Frequently asked questions", text: "Answers to the questions students ask most about the University Aptitude Test, registration and preparation." },
-  { img: gpa.url, tag: "Study tips", date: "Sep 2026", title: "Your GPA matters!", text: "Why your freshman GPA shapes your department choice, and simple habits that help you keep it high." },
-  { img: trust.url, tag: "Community", date: "Sep 2026", title: "Thousands of happy students trust us", text: "Stories from Havan Academy students who studied with clear, easy and well understandable lessons." },
+  { img: uat, tag: "UAT", date: "Oct 2026", title: "How to apply for the UAT easily (2019 Batch)", text: "A step-by-step guide to creating your applicant account, saving your academic profile and choosing your program." },
+  { img: faq, tag: "UAT", date: "Oct 2026", title: "UAT: Frequently asked questions", text: "Answers to the questions students ask most about the University Aptitude Test, registration and preparation." },
+  { img: gpa, tag: "Study tips", date: "Sep 2026", title: "Your GPA matters!", text: "Why your freshman GPA shapes your department choice, and simple habits that help you keep it high." },
+  { img: trust, tag: "Community", date: "Sep 2026", title: "Thousands of happy students trust us", text: "Stories from Havan Academy students who studied with clear, easy and well understandable lessons." },
 ];
 
 export const Route = createFileRoute("/blogs")({

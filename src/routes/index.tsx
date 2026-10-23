@@ -26,9 +26,9 @@ export const Route = createFileRoute("/")({
 
 const STATS = [["544", "Courses"], ["110", "Exams"], ["3.1K", "Schools"], ["60", "Instructors"]];
 const STUDENT_AUDIO = [
-  { name: "Aman", place: "Lideta Campus, AA University", url: amanAudio.url },
-  { name: "Blal", place: "Arsi University", url: blalAudio.url },
-  { name: "Hayat", place: "AASTU", url: hayatAudio.url },
+  { name: "Aman", place: "Lideta Campus, AA University", url: amanAudio },
+  { name: "Blal", place: "Arsi University", url: blalAudio },
+  { name: "Hayat", place: "AASTU", url: hayatAudio },
 ];
 const JOIN = [
   "Your GPA Matters!",
@@ -50,7 +50,7 @@ function Home() {
       {/* Hero */}
       <section
         className="relative overflow-hidden bg-primary bg-cover bg-right text-primary-foreground"
-        style={{ backgroundImage: `url(${heroImg.url})` }}
+        style={{ backgroundImage: `url(${heroImg})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/70 to-transparent" />
         <div className="relative mx-auto flex min-h-[460px] max-w-6xl items-center px-4 py-16 md:min-h-[560px]">
