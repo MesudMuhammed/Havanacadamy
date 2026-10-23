@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Page } from "@/components/Layout";
 import { COURSES, flatLessons, formatETB } from "@/data/courses";
 import { PACKAGES } from "@/data/site";
-import { useStore, setOrderStatus, setOverride, addChapter, updateChapter, deleteChapter, addLesson, updateLesson, deleteLesson } from "@/lib/store";
+import { useStore, setOrderStatus, setOverride, addChapter, updateChapter, deleteChapter, addLesson, updateLesson, deleteLesson, uploadCourseFile, useFileUrl } from "@/lib/store";
 import { AdminStudents, OrderDetails } from "@/components/AdminStudents";
 
 export const Route = createFileRoute("/admin")({
@@ -96,14 +96,14 @@ function Admin() {
             <select value={cid} onChange={(e) => setCid(e.target.value)} className="input">
               {avail.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
             </select>
-            <p className="mt-2 text-xs text-muted-foreground">Paste an unlisted YouTube link for videos and a direct link (e.g. GitHub or Google Drive) for PDF notes. Leave empty to clear.</p>
+            <CourseNoteEditor courseId={course.id} title={course.title} value={s.overrides.pdfs[course.id]} />
+            <p className="mt-4 text-xs text-muted-foreground">Paste an unlisted YouTube link for each video. Leave empty to clear.</p>
             <div className="mt-3 space-y-2">
               {flatLessons(course).map(({ lesson, chapter }) => (
                 <div key={lesson.id} className="rounded-xl border bg-card p-3 text-sm">
                   <p className="font-medium">{lesson.title} <span className="text-xs text-muted-foreground">· {chapter.title}</span></p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-2">
                     <input key={`v${lesson.id}`} defaultValue={s.overrides.videos[lesson.id] ?? lesson.videoUrl ?? ""} onBlur={(e) => setOverride("videos", lesson.id, e.target.value.trim())} placeholder="Video link" className="input" />
-                    <input key={`p${lesson.id}`} defaultValue={s.overrides.pdfs[lesson.id] ?? lesson.pdfUrl ?? ""} onBlur={(e) => setOverride("pdfs", lesson.id, e.target.value.trim())} placeholder="PDF link" className="input" />
                   </div>
                 </div>
               ))}
@@ -116,6 +116,32 @@ function Admin() {
 }
 
 const run = (p: Promise<unknown>) => p.catch((e: Error) => alert(e.message));
+
+function CourseNoteEditor({ courseId, title, value }: { courseId: string; title: string; value: string | undefined }) {
+  const [busy, setBusy] = useState(false);
+  const url = useFileUrl(value);
+  const onFile = async (f: File | undefined) => {
+    if (!f) return;
+    setBusy(true);
+    try { await setOverride("pdfs", courseId, await uploadCourseFile(f)); }
+    catch (e) { alert((e as Error).message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="mt-4 rounded-xl border-2 border-primary/30 bg-card p-4 text-sm">
+      <p className="font-semibold">{title} Note</p>
+      <p className="mt-1 text-xs text-muted-foreground">{value ? "A notes file is attached." : "No notes file yet."} Students see this as the course's only note.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <label className={`btn-primary cursor-pointer ${busy ? "opacity-50" : ""}`}>
+          {busy ? "Uploading…" : value ? "Replace PDF" : "Upload PDF"}
+          <input type="file" accept="application/pdf" className="hidden" disabled={busy} onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        {value && url && <a href={url} target="_blank" rel="noreferrer" className="btn-outline">View</a>}
+        {value && <button onClick={() => confirm("Remove this course note?") && run(setOverride("pdfs", courseId, ""))} className="btn-outline">Remove</button>}
+      </div>
+    </div>
+  );
+}
 
 function ChaptersEditor() {
   const s = useStore();
