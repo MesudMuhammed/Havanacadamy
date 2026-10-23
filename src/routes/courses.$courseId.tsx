@@ -96,6 +96,13 @@ function CourseDetail() {
                           </Link>
                         </li>
                       ))}
+                      {ch.lessons.map((l) => (
+                        <li key={`n${l.id}`} className="flex items-center gap-3 border-b px-5 py-3 text-sm text-muted-foreground last:border-0">
+                          <FileText className="h-4 w-4 shrink-0 text-accent" />
+                          <span className="flex-1">{l.title} Notes</span>
+                          {!isEnrolled && <Lock className="h-4 w-4 shrink-0" />}
+                        </li>
+                      ))}
                     </ul>
                   </details>
                 ))}
