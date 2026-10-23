@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { PlayCircle, CheckCircle2, Check, ChevronDown, Lock } from "lucide-react";
+import { FileText, PlayCircle, CheckCircle2, Check, ChevronDown, Lock } from "lucide-react";
 import { Page } from "@/components/Layout";
 import { getCourse, flatLessons, formatETB } from "@/data/courses";
 import { COURSE_DETAIL } from "@/data/course-details";
