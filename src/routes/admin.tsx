@@ -102,9 +102,8 @@ function Admin() {
               {flatLessons(course).map(({ lesson, chapter }) => (
                 <div key={lesson.id} className="rounded-xl border bg-card p-3 text-sm">
                   <p className="font-medium">{lesson.title} <span className="text-xs text-muted-foreground">· {chapter.title}</span></p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-2">
                     <input key={`v${lesson.id}`} defaultValue={s.overrides.videos[lesson.id] ?? lesson.videoUrl ?? ""} onBlur={(e) => setOverride("videos", lesson.id, e.target.value.trim())} placeholder="Video link" className="input" />
-                    <input key={`p${lesson.id}`} defaultValue={s.overrides.pdfs[lesson.id] ?? lesson.pdfUrl ?? ""} onBlur={(e) => setOverride("pdfs", lesson.id, e.target.value.trim())} placeholder="PDF link" className="input" />
                   </div>
                 </div>
               ))}
