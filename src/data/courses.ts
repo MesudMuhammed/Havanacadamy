@@ -118,7 +118,7 @@ function applySpec(c: Course, spec: Spec, videos: string[][] = []): Course {
       title: entry === 1 ? `Chapter ${num}` : `Chapter ${num} — Part ${j + 1}`,
       description: `${c.title} chapter ${num}${entry === 1 ? "" : `, part ${j + 1}`}.`,
       duration: "Video",
-      videoUrl: videos[num - 1]?.[j],
+      ...(videos[num - 1]?.[j] ? { videoUrl: videos[num - 1]![j]! } : {}),
     }));
     return { id, title: `Chapter ${num}`, lessons };
   });
