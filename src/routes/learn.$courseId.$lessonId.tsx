@@ -104,24 +104,19 @@ function LessonView() {
               })}
             </ul>
           )}
-          {tab === "resources" && (
-            <ul>
-              {all.map((x) => {
-                const url = overrides.pdfs[x.lesson.id] ?? x.lesson.pdfUrl;
-                const name = x.lesson.title.replace(/^(.*?)\s+—\s+(Part \d+).*$/, "$1 — $2");
-                return (
-                  <li key={x.lesson.id} className={`flex items-center gap-3 border-b px-4 py-4 ${x.lesson.id === lessonId ? "bg-primary/10" : ""}`}>
-                    <FileText className="h-5 w-5 shrink-0 text-accent" />
-                    <div className="min-w-0 flex-1 text-sm">
-                      <p className="font-semibold">{name} Notes</p>
-                      <p className="text-muted-foreground">{!owned ? "Unlocks after purchase." : url ? "PDF notes" : "Coming soon"}</p>
-                    </div>
-                    {owned && url && <a href={url} target="_blank" rel="noreferrer" className="btn-outline">Open</a>}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+          {tab === "resources" && (() => {
+            const url = overrides.pdfs[courseId] ?? all.map((x) => overrides.pdfs[x.lesson.id] ?? x.lesson.pdfUrl).find(Boolean);
+            return (
+              <div className="flex items-center gap-3 border-b px-4 py-4">
+                <FileText className="h-5 w-5 shrink-0 text-accent" />
+                <div className="min-w-0 flex-1 text-sm">
+                  <p className="font-semibold">{course.title} Note</p>
+                  <p className="text-muted-foreground">{!owned ? "Unlocks after purchase." : url ? "PDF notes" : "Coming soon"}</p>
+                </div>
+                {owned && url && <a href={url} target="_blank" rel="noreferrer" className="btn-outline">Open</a>}
+              </div>
+            );
+          })()}
           {tab === "notes" && (
             <div className="p-4">
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={6} placeholder="Write your own notes for this lesson…" className="input" />
