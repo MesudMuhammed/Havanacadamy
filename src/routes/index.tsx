@@ -7,6 +7,7 @@ import heroImg from "@/assets/hero.png.asset.json";
 import amanAudio from "@/assets/aman-testimonial.mp3.asset.json";
 import blalAudio from "@/assets/blal-testimonial.mp3.asset.json";
 import hayatAudio from "@/assets/hayat-testimonial.mp3.asset.json";
+import { AudioTestimonial } from "@/components/AudioTestimonial";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -25,9 +26,9 @@ export const Route = createFileRoute("/")({
 
 const STATS = [["544", "Courses"], ["110", "Exams"], ["3.1K", "Schools"], ["60", "Instructors"]];
 const STUDENT_AUDIO = [
-  { name: "Aman from Lideta Campus, AA University", url: amanAudio.url },
-  { name: "Blal from Arsi University", url: blalAudio.url },
-  { name: "Hayat from AASTU", url: hayatAudio.url },
+  { name: "Aman", place: "Lideta Campus, AA University", url: amanAudio.url },
+  { name: "Blal", place: "Arsi University", url: blalAudio.url },
+  { name: "Hayat", place: "AASTU", url: hayatAudio.url },
 ];
 const JOIN = [
   "Your GPA Matters!",
@@ -187,28 +188,7 @@ function Home() {
             <span className="h-1 w-1 rounded-full bg-current" />
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {STUDENT_AUDIO.map((student) => (
-              <figure key={student.name} className="min-w-0 rounded-lg border bg-card px-5 py-5">
-                <figcaption className="mb-4 min-h-10 px-3 text-sm font-bold uppercase leading-5 text-muted-foreground">
-                  {student.name}
-                </figcaption>
-                <audio
-                  controls
-                  preload="metadata"
-                  aria-label={`Testimonial: ${student.name}`}
-                  className="block h-[54px] w-full min-w-0"
-                  onPlay={(event) => {
-                    const current = event.currentTarget;
-                    current.closest("section")?.querySelectorAll("audio").forEach((audio) => {
-                      if (audio !== current) audio.pause();
-                    });
-                  }}
-                >
-                  <source src={student.url} type="audio/mpeg" />
-                  <a href={student.url}>Listen to {student.name}'s testimonial</a>
-                </audio>
-              </figure>
-            ))}
+            {STUDENT_AUDIO.map((s) => <AudioTestimonial key={s.name} {...s} />)}
           </div>
         </div>
       </section>

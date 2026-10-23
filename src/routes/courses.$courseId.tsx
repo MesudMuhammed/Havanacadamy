@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { PlayCircle, CheckCircle2, Check, ChevronDown, Lock } from "lucide-react";
+import { FileText, PlayCircle, CheckCircle2, Check, ChevronDown, Lock } from "lucide-react";
 import { Page } from "@/components/Layout";
 import { getCourse, flatLessons, formatETB } from "@/data/courses";
 import { COURSE_DETAIL } from "@/data/course-details";
@@ -94,6 +94,13 @@ function CourseDetail() {
                             <span className="flex-1">{l.title}</span>
                             {!isEnrolled && <Lock className="h-4 w-4 shrink-0 text-muted-foreground" />}
                           </Link>
+                        </li>
+                      ))}
+                      {ch.lessons.map((l) => (
+                        <li key={`n${l.id}`} className="flex items-center gap-3 border-b px-5 py-3 text-sm text-muted-foreground last:border-0">
+                          <FileText className="h-4 w-4 shrink-0 text-accent" />
+                          <span className="flex-1">{l.title} Notes</span>
+                          {!isEnrolled && <Lock className="h-4 w-4 shrink-0" />}
                         </li>
                       ))}
                     </ul>
