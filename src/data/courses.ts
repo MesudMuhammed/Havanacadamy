@@ -132,7 +132,7 @@ function physicsCourse(): Course {
 // Accepts youtu.be / watch?v= / shorts / embed links or a raw ID; returns an embed URL, else the input.
 export function toEmbedUrl(url: string): string {
   const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) ?? url.match(/^([\w-]{11})$/);
-  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1` : url;
+  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1&vq=hd720` : url;
 }
 
 export const COURSES: Course[] = [
