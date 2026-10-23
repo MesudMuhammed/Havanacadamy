@@ -2,8 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, ChevronDown, ChevronRight } from "lucide-react";
 import { Page, PackageCard, CourseCard } from "@/components/Layout";
 import { COURSES } from "@/data/courses";
-import { PACKAGES, TESTIMONIALS, FAQS } from "@/data/site";
+import { PACKAGES, FAQS } from "@/data/site";
 import heroImg from "@/assets/hero.png.asset.json";
+import amanAudio from "@/assets/aman-testimonial.mp3.asset.json";
+import blalAudio from "@/assets/blal-testimonial.mp3.asset.json";
+import hayatAudio from "@/assets/hayat-testimonial.mp3.asset.json";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -21,6 +24,11 @@ export const Route = createFileRoute("/")({
 });
 
 const STATS = [["544", "Courses"], ["110", "Exams"], ["3.1K", "Schools"], ["60", "Instructors"]];
+const STUDENT_AUDIO = [
+  { name: "Aman from Lideta Campus, AA University", url: amanAudio.url },
+  { name: "Blal from Arsi University", url: blalAudio.url },
+  { name: "Hayat from AASTU", url: hayatAudio.url },
+];
 const JOIN = [
   "Your GPA Matters!",
   "40+ Ethiopian Universities & 30+ Private Colleges",
@@ -146,22 +154,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-center font-display text-3xl text-primary">What Our Students Say</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="rounded-xl border bg-card p-5 shadow-sm">
-              <blockquote className="text-sm text-muted-foreground">"Havan Academy's lectures and notes helped me prepare for my exams with confidence."</blockquote>
-              <figcaption className="mt-3">
-                <p className="font-semibold">{t.name}</p>
-                <p className="text-xs text-primary">{t.school}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="bg-secondary">
         <div className="mx-auto max-w-4xl px-4 py-16">
@@ -174,6 +166,48 @@ function Home() {
                 </summary>
                 <p className="px-5 pb-5 text-sm text-muted-foreground">{a}</p>
               </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* Student audio testimonials */}
+      <section aria-labelledby="student-testimonials-heading" className="bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+          <h2 id="student-testimonials-heading" className="text-center text-3xl font-normal text-primary md:text-4xl">
+            What Our Students Are Saying.
+          </h2>
+          <p className="mt-5 text-center text-lg font-light text-primary">
+            It is not us. Hear what our students say about us
+          </p>
+          <div aria-hidden="true" className="mx-auto mt-8 flex h-1 w-56 items-center justify-center gap-2 text-primary">
+            <span className="h-1 w-1 rounded-full bg-current" />
+            <span className="h-1 w-3 rounded-full bg-current" />
+            <span className="h-1 flex-1 rounded-full bg-current" />
+            <span className="h-1 w-3 rounded-full bg-current" />
+            <span className="h-1 w-1 rounded-full bg-current" />
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {STUDENT_AUDIO.map((student) => (
+              <figure key={student.name} className="min-w-0 rounded-lg border bg-card px-5 py-5">
+                <figcaption className="mb-4 min-h-10 px-3 text-sm font-bold uppercase leading-5 text-muted-foreground">
+                  {student.name}
+                </figcaption>
+                <audio
+                  controls
+                  preload="metadata"
+                  aria-label={`Testimonial: ${student.name}`}
+                  className="block h-[54px] w-full min-w-0"
+                  onPlay={(event) => {
+                    const current = event.currentTarget;
+                    current.closest("section")?.querySelectorAll("audio").forEach((audio) => {
+                      if (audio !== current) audio.pause();
+                    });
+                  }}
+                >
+                  <source src={student.url} type="audio/mpeg" />
+                  <a href={student.url}>Listen to {student.name}'s testimonial</a>
+                </audio>
+              </figure>
             ))}
           </div>
         </div>

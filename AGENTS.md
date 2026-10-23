@@ -11,3 +11,4 @@
 
 - Course content lives in `src/data/courses.ts` (Course → Subject → Chapter → Lesson with optional videoUrl/pdfUrl); pages render from it so lessons need no new routes.
 - Sign-in, orders, progress and admin edits are device-local (`src/lib/store.ts`); access comes only from approved orders (`ownedCourses`) so payments never auto-unlock. Real verification needs a backend.
+- Homepage student recordings use imported Lovable Assets pointers and native audio controls; upload each distinct recording once to avoid duplicated testimonials.
