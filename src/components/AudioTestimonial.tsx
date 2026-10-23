@@ -49,7 +49,7 @@ export function AudioTestimonial({ name, place, url }: { name: string; place: st
         </div>
       </div>
       <audio
-        ref={ref} src={url} preload="metadata"
+        ref={ref} src={url} preload="none"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}

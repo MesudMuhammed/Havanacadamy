@@ -1,11 +1,11 @@
-import logic from "@/assets/logic.png";
-import psychology from "@/assets/psychology.png";
-import mathNatural from "@/assets/math-natural.png";
-import physics from "@/assets/physics.png";
-import english from "@/assets/english.png";
-import geography from "@/assets/geography.png";
-import history from "@/assets/history.jpg";
-import pkgNatural from "@/assets/package-natural.png";
+import logic from "@/assets/logic.webp";
+import psychology from "@/assets/psychology.webp";
+import mathNatural from "@/assets/math-natural.webp";
+import physics from "@/assets/physics.webp";
+import english from "@/assets/english.webp";
+import geography from "@/assets/geography.webp";
+import history from "@/assets/history.webp";
+import pkgNatural from "@/assets/package-natural.webp";
 import logo from "@/assets/logo.png";
 
 export const LOGO_URL = logo;
