@@ -43,7 +43,7 @@ export function AudioTestimonial({ name, place, url }: { name: string; place: st
             onChange={(e) => { if (ref.current) ref.current.currentTime = Number(e.target.value); }}
             aria-label="Seek"
             className="h-1.5 w-full cursor-pointer appearance-none rounded-full accent-primary"
-            style={{ background: `linear-gradient(to right, var(--primary) ${pct}%, var(--muted) ${pct}%)` }}
+            style={{ background: `linear-gradient(to right, var(--primary) ${pct}%, var(--border) ${pct}%)` }}
           />
           <div className="mt-1 flex justify-between text-xs tabular-nums text-muted-foreground"><span>{fmt(time)}</span><span>{fmt(dur)}</span></div>
         </div>
