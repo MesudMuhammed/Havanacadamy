@@ -43,7 +43,7 @@ function LessonView() {
   const pdfUrl = overrides.pdfs[lesson.id] ?? lesson.pdfUrl;
   const done = completed.includes(lesson.id);
   const pct = Math.round((all.filter((x) => completed.includes(x.lesson.id)).length / all.length) * 100);
-  const tabs = [["videos", "Videos"], ["resources", "Resources"], ["notes", "My Notes"], ["quiz", "Quiz"]] as const;
+  const tabs = [["videos", "Videos"], ["resources", "Notes"], ["notes", "My Notes"], ["quiz", "Quiz"]] as const;
 
   return (
     <div className="min-h-screen bg-background">
@@ -105,14 +105,22 @@ function LessonView() {
             </ul>
           )}
           {tab === "resources" && (
-            <div className="m-4 flex items-center gap-3 rounded-xl border bg-card p-4">
-              <FileText className="h-6 w-6 shrink-0 text-accent" />
-              <div className="min-w-0 flex-1 text-sm">
-                <p className="font-medium">Havan Notes (PDF)</p>
-                <p className="text-muted-foreground">{!owned ? "Unlocks after purchase." : pdfUrl ? "Download the lesson notes." : "Notes will be uploaded soon."}</p>
-              </div>
-              {owned && pdfUrl && <a href={pdfUrl} target="_blank" rel="noreferrer" className="btn-outline">Download</a>}
-            </div>
+            <ul>
+              {all.map((x) => {
+                const url = overrides.pdfs[x.lesson.id] ?? x.lesson.pdfUrl;
+                const name = x.lesson.title.replace(/^(.*?)\s+—\s+(Part \d+).*$/, "$1 — $2");
+                return (
+                  <li key={x.lesson.id} className={`flex items-center gap-3 border-b px-4 py-4 ${x.lesson.id === lessonId ? "bg-primary/10" : ""}`}>
+                    <FileText className="h-5 w-5 shrink-0 text-accent" />
+                    <div className="min-w-0 flex-1 text-sm">
+                      <p className="font-semibold">{name} Notes</p>
+                      <p className="text-muted-foreground">{!owned ? "Unlocks after purchase." : url ? "PDF notes" : "Coming soon"}</p>
+                    </div>
+                    {owned && url && <a href={url} target="_blank" rel="noreferrer" className="btn-outline">Open</a>}
+                  </li>
+                );
+              })}
+            </ul>
           )}
           {tab === "notes" && (
             <div className="p-4">

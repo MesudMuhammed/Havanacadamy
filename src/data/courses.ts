@@ -38,20 +38,14 @@ export const NATURAL_SEM1_IDS = [
 
 export const CATEGORIES: Category[] = ["Freshman", "G11", "G12", "COC", "Soluzion", "UAT"];
 
-const LESSON_TYPES = ["Video Lecture", "Havan Notes", "Practice Questions"];
-
+// Lessons are video parts only; each part's notes PDF lives on the same lesson (pdfUrl) and is shown in a separate Notes section.
 function buildChapters(prefix: string, titles: string[]): Chapter[] {
   return titles.map((t, i) => {
     const id = `${prefix}-c${i + 1}`;
     return {
       id,
       title: `Chapter ${i + 1}: ${t}`,
-      lessons: LESSON_TYPES.map((k, j) => ({
-        id: `${id}-l${j + 1}`,
-        title: `${t} — ${k}`,
-        description: `${k} for ${t}.`,
-        duration: j === 0 ? "25 min" : j === 1 ? "15 min" : "20 min",
-      })),
+      lessons: [{ id: `${id}-l1`, title: `Chapter ${i + 1} — Part 1`, description: `${t}, part 1.`, duration: "Video" }],
     };
   });
 }
@@ -100,12 +94,11 @@ function physicsCourse(): Course {
     const id = `${sid}-c${i + 1}`;
     const lessons: Lesson[] = parts.map((url, j) => ({
       id: `${id}-l${j + 1}`,
-      title: parts.length > 1 ? `Chapter ${i + 1} — Video Lecture Part ${j + 1}` : `Chapter ${i + 1} — Video Lecture`,
-      description: `General Physics chapter ${i + 1} video lecture${parts.length > 1 ? `, part ${j + 1}` : ""}.`,
+      title: `Chapter ${i + 1} — Part ${j + 1}`,
+      description: `General Physics chapter ${i + 1}, part ${j + 1}.`,
       duration: "Video",
       videoUrl: url,
     }));
-    lessons.push({ id: `${id}-notes`, title: `Chapter ${i + 1} — Havan Notes`, description: `Havan Notes for chapter ${i + 1}.`, duration: "PDF" });
     return { id, title: `Chapter ${i + 1}`, lessons };
   });
   return base;
