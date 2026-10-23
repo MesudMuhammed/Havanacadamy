@@ -21,13 +21,19 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             setBusy(true);
             setMsg("");
             if (reg) {
+              const cleanEmail = email.trim().toLowerCase();
+              const full_name = name.trim();
+              const cleanPhone = phone.trim();
               const { data, error } = await supabase.auth.signUp({
-                email, password,
-                options: { emailRedirectTo: window.location.origin, data: { full_name: name, phone } },
+                email: cleanEmail, password,
+                options: { emailRedirectTo: window.location.origin, data: { full_name, phone: cleanPhone } },
               });
+              if (error) { setBusy(false); return setMsg(error.message); }
+              if (data.session && data.user) {
+                await supabase.from("profiles").upsert({ id: data.user.id, full_name, email: cleanEmail, phone: cleanPhone });
+              }
               setBusy(false);
-              if (error) return setMsg(error.message);
-              if (!data.session) return setMsg("Account created! Check your email and click the confirmation link, then sign in.");
+              if (!data.session) return setMsg("Account created and saved! Check your email and click the confirmation link, then sign in.");
               nav({ to: "/dashboard" });
             } else {
               const { error } = await supabase.auth.signInWithPassword({ email, password });
