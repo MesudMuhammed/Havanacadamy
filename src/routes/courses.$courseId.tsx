@@ -3,7 +3,7 @@ import { FileText, PlayCircle, CheckCircle2, Check, ChevronDown, Lock } from "lu
 import { Page } from "@/components/Layout";
 import { getCourse, flatLessons, formatETB } from "@/data/courses";
 import { COURSE_DETAIL } from "@/data/course-details";
-import { useStore, openPayment, ownedCourses , useCourse } from "@/lib/store";
+import { useStore, openPayment, ownedCourses, useCourse, isFree } from "@/lib/store";
 
 export const Route = createFileRoute("/courses/$courseId")({
   staticData: { sitemap: true },
@@ -44,7 +44,7 @@ function CourseDetail() {
           <p className="mt-2 max-w-2xl opacity-90">{course.summary}</p>
           <p className="mt-2 text-sm opacity-80">{course.instructor} · {all.length} lessons</p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="text-2xl font-bold">{up ? "Upcoming" : formatETB(overrides.prices[course.id] ?? course.priceETB)}</span>
+            <span className="text-2xl font-bold">{up ? "Upcoming" : isFree(overrides, course.id) ? "Free" : formatETB(overrides.prices[course.id] ?? course.priceETB)}</span>
             {isEnrolled ? (
               <Link to="/learn/$courseId/$lessonId" params={{ courseId, lessonId: next }} className="btn-accent px-6 py-3">
                 Continue Learning ({done}/{all.length})
@@ -55,7 +55,7 @@ function CourseDetail() {
             ) : pending ? (
               <span className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">Payment pending verification</span>
             ) : (
-              <button onClick={() => openPayment(`course:${course.id}`)} className="btn-accent px-6 py-3">Buy this subject</button>
+              <button onClick={() => openPayment(`course:${course.id}`)} className="btn-accent px-6 py-3">{isFree(overrides, course.id) ? "Get free access" : "Buy this subject"}</button>
             )
             )}
           </div>
