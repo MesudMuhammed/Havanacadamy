@@ -1,0 +1,2 @@
+ALTER TABLE public.content_overrides DROP CONSTRAINT content_overrides_kind_check;
+ALTER TABLE public.content_overrides ADD CONSTRAINT content_overrides_kind_check CHECK (kind IN ('price', 'video', 'pdf', 'title', 'free'));

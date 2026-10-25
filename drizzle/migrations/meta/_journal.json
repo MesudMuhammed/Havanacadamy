@@ -8,6 +8,13 @@
       "when": 1792767790772,
       "tag": "0000_signup_profile_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792916685188,
+      "tag": "0001_allow_free_override_kind",
+      "breakpoints": true
     }
   ]
 }
