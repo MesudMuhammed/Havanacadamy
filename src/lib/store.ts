@@ -27,6 +27,8 @@ export type Overrides = {
   videos: Record<string, string>;
   pdfs: Record<string, string>;
   titles: Record<string, string>;
+  /** Ids of courses/packages the admin made free (price shown as Free, no payment needed). */
+  free: Record<string, 1>;
 };
 export type ExtraLesson = { id: string; title: string; description: string; video_url: string | null; pdf_url: string | null; sort: number };
 export type ExtraChapter = { id: string; course_id: string; title: string; sort: number; lessons: ExtraLesson[] };
@@ -48,7 +50,7 @@ let cloud: Omit<State, keyof Local> = {
   user: null,
   admin: false,
   orders: [],
-  overrides: { prices: {}, videos: {}, pdfs: {}, titles: {} },
+  overrides: { prices: {}, videos: {}, pdfs: {}, titles: {}, free: {} },
   chapters: [],
 };
 
@@ -94,12 +96,13 @@ export async function refreshCloud() {
     supabase.from("custom_chapters").select("*").order("sort").order("created_at"),
     supabase.from("custom_lessons").select("*").order("sort").order("created_at"),
   ]);
-  const overrides: Overrides = { prices: {}, videos: {}, pdfs: {}, titles: {} };
+  const overrides: Overrides = { prices: {}, videos: {}, pdfs: {}, titles: {}, free: {} };
   for (const r of ov.data ?? []) {
     if (r.kind === "price") overrides.prices[r.key.slice(6)] = Number(r.value);
     if (r.kind === "video") overrides.videos[r.key.slice(6)] = r.value;
     if (r.kind === "pdf") overrides.pdfs[r.key.slice(4)] = r.value;
     if (r.kind === "title") overrides.titles[r.key.slice(6)] = r.value;
+    if (r.kind === "free") overrides.free[r.key.slice(5)] = 1;
   }
   const chapters: ExtraChapter[] = (ch.data ?? []).map((c) => ({
     id: c.id, course_id: c.course_id, title: c.title, sort: c.sort,
@@ -249,6 +252,18 @@ export async function placeOrder(o: Omit<Order, "id" | "status" | "at" | "file">
   updateLocal((s) => log(s, `Order submitted for ${o.label} (ref ${o.ref}) — pending verification`));
   await refreshCloud();
 }
+/** Free course/package request: no payment proof, still goes through admin approval. */
+export async function placeFreeOrder(o: Omit<Order, "id" | "status" | "at" | "file">) {
+  const u = cloud.user;
+  if (!u) throw new Error("Please log in first.");
+  const { error } = await supabase.from("orders").insert({
+    user_id: u.id, item: o.item, label: o.label, amount: 0, method: "Free", ref: o.ref,
+    proof_path: null, course_ids: o.courseIds, university: o.university ?? null, program: o.program ?? null,
+  });
+  if (error) throw new Error("Could not submit the request. Please try again.");
+  updateLocal((s) => log(s, `Free access requested for ${o.label} — pending approval`));
+  await refreshCloud();
+}
 export async function setOrderStatus(id: string, status: OrderStatus) {
   const { error } = await supabase.from("orders").update({ status }).eq("id", id);
   if (error) throw new Error(error.code === "23505" ? "Another active order already uses this reference." : error.message);
@@ -259,7 +274,7 @@ export async function proofUrl(path: string) {
   return data?.signedUrl;
 }
 export async function setOverride(kind: keyof Overrides, id: string, value: string) {
-  const k = kind === "prices" ? "price" : kind === "videos" ? "video" : kind === "titles" ? "title" : "pdf";
+  const k = kind === "prices" ? "price" : kind === "videos" ? "video" : kind === "titles" ? "title" : kind === "free" ? "free" : "pdf";
   const key = `${k}:${id}`;
   const res = value === ""
     ? await supabase.from("content_overrides").delete().eq("key", key)
@@ -267,6 +282,11 @@ export async function setOverride(kind: keyof Overrides, id: string, value: stri
   if (res.error) throw new Error(res.error.message);
   await refreshCloud();
 }
+/** True when the admin made this course or package free. */
+export const isFree = (overrides: Overrides, id: string) => overrides.free[id] === 1;
+/** Price shown for an item: 0 when free, else the admin override or the base price. */
+export const itemPrice = (overrides: Overrides, id: string, base: number) =>
+  isFree(overrides, id) ? 0 : (overrides.prices[id] ?? base);
 /** Admin upload of a video or PDF to private course storage; returns a "storage:<path>" value. */
 export async function uploadCourseFile(file: File) {
   const path = `${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
