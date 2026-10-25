@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { X, Clock } from "lucide-react";
 import { COURSES, formatETB } from "@/data/courses";
 import { PACKAGES, PAY_ACCOUNTS, UNIVERSITIES } from "@/data/site";
-import { closePayment, placeOrder, usePayment, useStore, orderBlocker } from "@/lib/store";
+import { closePayment, placeOrder, placeFreeOrder, usePayment, useStore, orderBlocker, itemPrice } from "@/lib/store";
 
 export function PaymentDialog() {
   const { open, item } = usePayment();
@@ -34,7 +34,8 @@ export function PaymentDialog() {
   const crs = courses.find((c) => `course:${c.id}` === sel);
   const label = pkg?.title ?? crs?.title ?? "";
   const id = pkg?.id ?? crs?.id;
-  const price = id ? (overrides.prices[id] ?? pkg?.priceETB ?? crs?.priceETB) : undefined;
+  const price = id ? itemPrice(overrides, id, pkg?.priceETB ?? crs?.priceETB ?? 0) : undefined;
+  const free = price === 0;
   const acct = PAY_ACCOUNTS.find((a) => a.method === method)!;
 
   return (
