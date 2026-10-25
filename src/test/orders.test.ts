@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownedCourses, orderBlocker, type Order } from "@/lib/store";
+import { ownedCourses, orderBlocker, itemPrice, isFree, type Order, type Overrides } from "@/lib/store";
 import { PACKAGES, PAY_ACCOUNTS, PHONES } from "@/data/site";
 import { NATURAL_SEM1_IDS } from "@/data/courses";
 
@@ -38,5 +38,11 @@ describe("orders", () => {
   });
   it("lists only 0959233402 as the contact number", () => {
     expect(PHONES).toEqual(["0959233402"]);
+  });
+  it("admin free toggle makes an item cost 0; untoggling restores the base price", () => {
+    const ov: Overrides = { prices: {}, videos: {}, pdfs: {}, titles: {}, free: { "general-physics": 1 } };
+    expect(isFree(ov, "general-physics")).toBe(true);
+    expect(itemPrice(ov, "general-physics", 100)).toBe(0);
+    expect(itemPrice({ ...ov, free: {} }, "general-physics", 100)).toBe(100);
   });
 });
