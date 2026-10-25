@@ -86,13 +86,26 @@ function Admin() {
 
         {tab === "Prices" && (
           <div className="mt-5 space-y-2">
-            {[...PACKAGES.filter((p) => p.status === "available").map((p) => ({ id: p.id, title: `${p.title} (package)`, base: p.priceETB })), ...avail.map((c) => ({ id: c.id, title: c.title, base: c.priceETB }))].map((x) => (
-              <label key={x.id} className="flex items-center gap-3 rounded-xl border bg-card p-3 text-sm">
-                <span className="flex-1">{x.title}</span>
-                <input type="number" min={0} defaultValue={s.overrides.prices[x.id] ?? x.base} onBlur={(e) => setOverride("prices", x.id, e.target.value === String(x.base) ? "" : e.target.value)} className="input w-28" />
-                <span>ETB</span>
-              </label>
-            ))}
+            <p className="text-xs text-muted-foreground">Tick <b>Free</b> to give a course or package away at no cost — students request access and you approve it in Orders. Untick to make it paid again.</p>
+            {[...PACKAGES.filter((p) => p.status === "available").map((p) => ({ id: p.id, title: `${p.title} (package)`, base: p.priceETB })), ...avail.map((c) => ({ id: c.id, title: c.title, base: c.priceETB }))].map((x) => {
+              const free = s.overrides.free[x.id] === 1;
+              return (
+                <div key={x.id} className="flex items-center gap-3 rounded-xl border bg-card p-3 text-sm">
+                  <span className="flex-1">{x.title}</span>
+                  <label className="flex items-center gap-1.5 font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={free}
+                      onChange={(e) => run(setOverride("free", x.id, e.target.checked ? "1" : ""))}
+                      className="h-4 w-4 accent-[var(--primary)]"
+                    />
+                    Free
+                  </label>
+                  <input type="number" min={0} disabled={free} defaultValue={s.overrides.prices[x.id] ?? x.base} onBlur={(e) => setOverride("prices", x.id, e.target.value === String(x.base) ? "" : e.target.value)} className="input w-28 disabled:opacity-40" />
+                  <span>{free ? <b className="text-primary">Free</b> : "ETB"}</span>
+                </div>
+              );
+            })}
           </div>
         )}
 

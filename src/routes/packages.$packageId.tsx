@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { Page } from "@/components/Layout";
 import { formatETB } from "@/data/courses";
 import { PACKAGES, PACKAGE_DETAIL, PAY_ACCOUNTS } from "@/data/site";
-import { openPayment, useStore } from "@/lib/store";
+import { openPayment, useStore, isFree } from "@/lib/store";
 
 export const Route = createFileRoute("/packages/$packageId")({
   staticData: { sitemap: true },
@@ -31,6 +31,7 @@ function PackageDetail() {
   const pkg = PACKAGES.find((x) => x.id === packageId)!;
   const detail = PACKAGE_DETAIL[pkg.id];
   const { overrides } = useStore();
+  const free = isFree(overrides, pkg.id);
   const price = overrides.prices[pkg.id] ?? pkg.priceETB;
   const up = pkg.status === "upcoming";
   return (
@@ -58,9 +59,9 @@ function PackageDetail() {
           )}
         </div>
         <aside className="h-fit rounded-xl border bg-card p-5 lg:sticky lg:top-20">
-          <p className="font-display text-3xl font-bold text-primary">{formatETB(price)}</p>
+          <p className="font-display text-3xl font-bold text-primary">{free ? "Free" : formatETB(price)}</p>
           <button disabled={up} onClick={() => openPayment(`pkg:${pkg.id}`)} className="btn-accent mt-4 w-full py-2.5 disabled:opacity-50">
-            {up ? "Coming soon" : "Buy package"}
+            {up ? "Coming soon" : free ? "Get free access" : "Buy package"}
           </button>
           <div className="mt-4 space-y-1 text-sm">
             {PAY_ACCOUNTS.map((a) => <p key={a.method}><b>{a.method}:</b> {a.number}</p>)}

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, GraduationCap, BookOpen, Clock, Phone, Mail, Send, MapPin, Check } from "lucide-react";
-import { useStore, signOut, openPayment } from "@/lib/store";
+import { useStore, signOut, openPayment, isFree } from "@/lib/store";
 import { formatETB, flatLessons, type Course } from "@/data/courses";
 import { PHONES, SUPPORT_EMAIL, TELEGRAM, SIMULATION_URL, type Package } from "@/data/site";
 import { PaymentDialog } from "@/components/PaymentDialog";
@@ -125,7 +125,7 @@ export function CourseCard({ course }: { course: Course }) {
         <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
           <Clock className="h-3 w-3" /> {count} lessons · {course.subjects.reduce((n, s) => n + s.chapters.length, 0)} chapters
         </p>
-        <p className="mt-auto pt-3 font-bold text-primary">{up ? <span className="text-muted-foreground">Upcoming</span> : formatETB(overrides.prices[course.id] ?? course.priceETB)}</p>
+        <p className="mt-auto pt-3 font-bold text-primary">{up ? <span className="text-muted-foreground">Upcoming</span> : isFree(overrides, course.id) ? <span className="text-accent-foreground">Free</span> : formatETB(overrides.prices[course.id] ?? course.priceETB)}</p>
       </div>
     </Link>
   );
@@ -141,7 +141,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
       <div className="flex flex-1 flex-col p-5">
       <span className="w-fit rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold">Package · {pkg.tags}</span>
       <h3 className="mt-2 font-semibold">{pkg.title}</h3>
-      <p className="mt-2 font-display text-2xl font-bold text-primary">{formatETB(overrides.prices[pkg.id] ?? pkg.priceETB)}</p>
+      <p className="mt-2 font-display text-2xl font-bold text-primary">{isFree(overrides, pkg.id) ? <span className="text-accent-foreground">Free</span> : formatETB(overrides.prices[pkg.id] ?? pkg.priceETB)}</p>
       <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{pkg.summary}</p>
       {info && pkg.features.length > 0 && (
         <ul className="mt-3 space-y-1 text-sm">
