@@ -69,6 +69,13 @@ export function PaymentDialog() {
             onSubmit={(e) => {
               e.preventDefault();
               const ids = pkg ? pkg.courseIds : crs ? [crs.id] : [];
+              if (free) {
+                const b = orderBlocker(orders, ids, `FREE-${Date.now()}`);
+                if (b) return setErr(b);
+                placeFreeOrder({ item: sel, label, amount: 0, method: "Free", ref: `FREE-${Date.now()}`, courseIds: ids, university: uni, program });
+                setDone(true);
+                return;
+              }
               const b = orderBlocker(orders, ids, ref);
               if (b) return setErr(b);
               if (!file) return setErr("Please attach the payment screenshot.");
@@ -100,26 +107,31 @@ export function PaymentDialog() {
               </select>
             </label>
             {pkg && <p className="text-xs text-muted-foreground">Includes: {pkg.features.join(", ")}</p>}
-            {price !== undefined && <p className="text-sm">Amount to pay: <b className="text-primary">{formatETB(price)}</b></p>}
-            <div className="flex gap-2">
-              {PAY_ACCOUNTS.map((a) => (
-                <button type="button" key={a.method} onClick={() => setMethod(a.method)} className={`flex-1 rounded-md border py-2 text-sm font-semibold ${method === a.method ? "border-primary bg-primary text-primary-foreground" : ""}`}>{a.method}</button>
-              ))}
-            </div>
-            <div className="rounded-xl bg-muted p-4 text-sm">
-              <p className="font-semibold text-primary">Send payment to</p>
-              <p className="mt-1">{acct.label}: <b>{acct.number}</b></p>
-              <p>Account name: <b>{acct.name}</b></p>
-              <p className="mt-1 text-xs text-muted-foreground">Then enter the transaction reference and attach the screenshot below.</p>
-            </div>
-            <label className="block text-sm font-medium">Transaction Reference ID
-              <input required value={ref} onChange={(e) => { setRef(e.target.value); setErr(""); }} placeholder="e.g. CHK7XXXXXX" className="input mt-1" />
-            </label>
-            <label className="block text-sm font-medium">Payment screenshot
-              <input required type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="input mt-1" />
-            </label>
+            {price !== undefined && <p className="text-sm">Amount to pay: <b className="text-primary">{free ? "Free" : formatETB(price)}</b></p>}
+            {!free && (
+              <>
+                <div className="flex gap-2">
+                  {PAY_ACCOUNTS.map((a) => (
+                    <button type="button" key={a.method} onClick={() => setMethod(a.method)} className={`flex-1 rounded-md border py-2 text-sm font-semibold ${method === a.method ? "border-primary bg-primary text-primary-foreground" : ""}`}>{a.method}</button>
+                  ))}
+                </div>
+                <div className="rounded-xl bg-muted p-4 text-sm">
+                  <p className="font-semibold text-primary">Send payment to</p>
+                  <p className="mt-1">{acct.label}: <b>{acct.number}</b></p>
+                  <p>Account name: <b>{acct.name}</b></p>
+                  <p className="mt-1 text-xs text-muted-foreground">Then enter the transaction reference and attach the screenshot below.</p>
+                </div>
+                <label className="block text-sm font-medium">Transaction Reference ID
+                  <input required value={ref} onChange={(e) => { setRef(e.target.value); setErr(""); }} placeholder="e.g. CHK7XXXXXX" className="input mt-1" />
+                </label>
+                <label className="block text-sm font-medium">Payment screenshot
+                  <input required type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="input mt-1" />
+                </label>
+              </>
+            )}
+            {free && <p className="rounded-xl bg-muted p-4 text-sm">This {pkg ? "package" : "course"} is free right now. Submit your request and access opens once an admin approves it.</p>}
             {err && <p className="text-sm font-medium text-destructive">{err}</p>}
-            <button className="btn-accent w-full py-2.5">Submit for verification</button>
+            <button className="btn-accent w-full py-2.5">{free ? "Request free access" : "Submit for verification"}</button>
           </form>
         )}
       </div>
