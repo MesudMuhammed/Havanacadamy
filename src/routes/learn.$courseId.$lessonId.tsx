@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, Circle, ChevronLeft, ChevronRight, FileText, Video, Lock } from "lucide-react";
 import { Header } from "@/components/Layout";
 import { PaymentDialog } from "@/components/PaymentDialog";
 import { getCourse, flatLessons, toEmbedUrl } from "@/data/courses";
-import { useStore, toggleComplete, saveNote, openPayment, ownedCourses, useCourse, useFileUrl } from "@/lib/store";
+import { useStore, toggleComplete, openPayment, ownedCourses, useCourse, useFileUrl } from "@/lib/store";
 
 export const Route = createFileRoute("/learn/$courseId/$lessonId")({
   staticData: { sitemap: false },
@@ -30,11 +30,9 @@ function LessonView() {
   const course = useCourse(courseId)!;
   const all = flatLessons(course);
   const idx = all.findIndex((x) => x.lesson.id === lessonId);
-  const { completed, orders, overrides, notes, user, ready } = useStore();
-  const [tab, setTab] = useState<"videos" | "resources" | "notes">("videos");
-  const [note, setNote] = useState("");
+  const { completed, orders, overrides, user, ready } = useStore();
+  const [tab, setTab] = useState<"videos" | "resources">("videos");
   const cur = all[idx];
-  useEffect(() => { if (cur) setNote(notes[cur.lesson.id] ?? ""); }, [cur?.lesson.id, notes]);
   const courseNoteUrl = useFileUrl(overrides.pdfs[courseId]);
   if (!cur) return <div className="p-10 text-center text-sm text-muted-foreground">{ready ? "This lesson was not found." : "Loading…"}</div>;
   const { lesson } = cur;
@@ -44,7 +42,7 @@ function LessonView() {
   const pdfUrl = overrides.pdfs[lesson.id] ?? lesson.pdfUrl;
   const done = completed.includes(lesson.id);
   const pct = Math.round((all.filter((x) => completed.includes(x.lesson.id)).length / all.length) * 100);
-  const tabs = [["videos", "Videos"], ["resources", "Notes"], ["notes", "My Notes"]] as const;
+  const tabs = [["videos", "Videos"], ["resources", "Notes"]] as const;
 
   return (
     <div className="min-h-screen bg-background">
@@ -81,7 +79,7 @@ function LessonView() {
         </div>
 
         <div className="min-w-0">
-          <div className="sticky top-0 z-10 grid grid-cols-3 border-b bg-background">
+          <div className="sticky top-0 z-10 grid grid-cols-2 border-b bg-background">
             {tabs.map(([k, label]) => (
               <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 py-3 text-sm font-semibold ${tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>{label}</button>
             ))}
@@ -118,12 +116,6 @@ function LessonView() {
               </div>
             );
           })()}
-          {tab === "notes" && (
-            <div className="p-4">
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={6} placeholder="Write your own notes for this lesson…" className="input" />
-              <button onClick={() => saveNote(lesson.id, note)} className="btn-primary mt-2">Save note</button>
-            </div>
-          )}
           <div className="px-4 py-4 lg:hidden">
             <h1 className="font-display text-lg font-bold text-primary">{course.title}</h1>
             <p className="text-sm text-muted-foreground">Lecture {idx + 1} of {all.length} · {lesson.title}</p>
