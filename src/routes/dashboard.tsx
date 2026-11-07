@@ -100,14 +100,6 @@ function Dashboard() {
           </div>
         )}
 
-        {tab === "My Exams" && (
-          <div className="mt-5 rounded-xl border bg-card p-6 text-sm">
-            <p className="text-muted-foreground">No exams taken yet.</p>
-            <div className="mt-3 flex gap-2">
-            </div>
-          </div>
-        )}
-
         {tab === "My Packages" && (
           <div className="mt-5 space-y-3">
             {pkgOrders.length === 0 && (

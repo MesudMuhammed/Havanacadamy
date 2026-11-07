@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { LOGO_URL } from "@/data/covers";
 import { signOut } from "@/lib/store";
 
-export function DashboardShell({ children, name, tab, onTab }: { children: ReactNode; name: string; tab: string; onTab: (tab: "My Courses" | "My Exams" | "My Packages" | "History") => void }) {
+export function DashboardShell({ children, name, tab, onTab }: { children: ReactNode; name: string; tab: string; onTab: (tab: "My Courses" | "My Packages" | "History") => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
