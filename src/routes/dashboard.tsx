@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpen, CheckCircle2, LockKeyhole, Play } from "lucide-react";
-import { Page } from "@/components/Layout";
+import { Page, CourseCard } from "@/components/Layout";
 import { DashboardShell } from "@/components/DashboardShell";
 import { Button } from "@/components/ui/button";
 import { COVERS } from "@/data/covers";
@@ -39,6 +39,7 @@ function Dashboard() {
   const mine = COURSES.filter((c) => owned.includes(c.id));
   const pendingIds = new Set(orders.filter((o) => o.status === "pending").flatMap((o) => o.courseIds));
   const pending = COURSES.filter((c) => pendingIds.has(c.id) && !owned.includes(c.id));
+  const others = COURSES.filter((c) => !owned.includes(c.id) && !pendingIds.has(c.id));
   const pkgOrders = orders.filter((o) => o.item.startsWith("pkg:"));
 
   if (!user)
@@ -62,11 +63,7 @@ function Dashboard() {
 
         {tab === "My Courses" && (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {mine.length === 0 && pending.length === 0 && (
-              <p className="col-span-full py-12 text-center text-sm text-muted-foreground">
-                No courses yet. <Link to="/courses" className="font-semibold text-primary">Browse courses</Link>
-              </p>
-            )}
+
             {mine.map((c) => {
               const all = flatLessons(c);
               const d = all.filter((x) => completed.includes(x.lesson.id)).length;
@@ -98,6 +95,15 @@ function Dashboard() {
               </div>
             ))}
           </div>
+        )}
+
+        {tab === "My Courses" && others.length > 0 && (
+          <section className="mt-10">
+            <h2 className="font-display text-xl font-bold">{mine.length || pending.length ? "More courses" : "Our courses"}</h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {others.map((c) => <CourseCard key={c.id} course={c} />)}
+            </div>
+          </section>
         )}
 
         {tab === "My Packages" && (
