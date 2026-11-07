@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpen, CheckCircle2, LockKeyhole, Play } from "lucide-react";
-import { Page, CourseCard } from "@/components/Layout";
+import { Page, CourseCard, PackageCard } from "@/components/Layout";
 import { DashboardShell } from "@/components/DashboardShell";
 import { Button } from "@/components/ui/button";
 import { COVERS } from "@/data/covers";
@@ -41,6 +41,7 @@ function Dashboard() {
   const pending = COURSES.filter((c) => pendingIds.has(c.id) && !owned.includes(c.id));
   const others = COURSES.filter((c) => !owned.includes(c.id) && !pendingIds.has(c.id));
   const pkgOrders = orders.filter((o) => o.item.startsWith("pkg:"));
+  const otherPkgs = PACKAGES.filter((p) => !pkgOrders.some((o) => o.item === `pkg:${p.id}` && o.status !== "rejected"));
 
   if (!user)
     return (
@@ -108,11 +109,7 @@ function Dashboard() {
 
         {tab === "My Packages" && (
           <div className="mt-5 space-y-3">
-            {pkgOrders.length === 0 && (
-              <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
-                No packages yet. <Link to="/packages" className="font-semibold text-primary">See packages</Link>
-              </p>
-            )}
+
             {pkgOrders.map((o) => {
               const p = PACKAGES.find((x) => `pkg:${x.id}` === o.item);
               return (
@@ -126,6 +123,15 @@ function Dashboard() {
               );
             })}
           </div>
+        )}
+
+        {tab === "My Packages" && otherPkgs.length > 0 && (
+          <section className="mt-10">
+            <h2 className="font-display text-xl font-bold">{pkgOrders.length ? "More packages" : "Our packages"}</h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {otherPkgs.map((p) => <PackageCard key={p.id} pkg={p} />)}
+            </div>
+          </section>
         )}
 
         {tab === "History" && (
