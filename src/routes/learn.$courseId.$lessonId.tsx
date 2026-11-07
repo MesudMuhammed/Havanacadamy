@@ -31,7 +31,7 @@ function LessonView() {
   const all = flatLessons(course);
   const idx = all.findIndex((x) => x.lesson.id === lessonId);
   const { completed, orders, overrides, notes, user, ready } = useStore();
-  const [tab, setTab] = useState<"videos" | "resources" | "notes" | "quiz">("videos");
+  const [tab, setTab] = useState<"videos" | "resources" | "notes">("videos");
   const [note, setNote] = useState("");
   const cur = all[idx];
   useEffect(() => { if (cur) setNote(notes[cur.lesson.id] ?? ""); }, [cur?.lesson.id, notes]);
@@ -44,7 +44,7 @@ function LessonView() {
   const pdfUrl = overrides.pdfs[lesson.id] ?? lesson.pdfUrl;
   const done = completed.includes(lesson.id);
   const pct = Math.round((all.filter((x) => completed.includes(x.lesson.id)).length / all.length) * 100);
-  const tabs = [["videos", "Videos"], ["resources", "Notes"], ["notes", "My Notes"], ["quiz", "Quiz"]] as const;
+  const tabs = [["videos", "Videos"], ["resources", "Notes"], ["notes", "My Notes"]] as const;
 
   return (
     <div className="min-h-screen bg-background">
@@ -81,7 +81,7 @@ function LessonView() {
         </div>
 
         <div className="min-w-0">
-          <div className="sticky top-0 z-10 grid grid-cols-4 border-b bg-background">
+          <div className="sticky top-0 z-10 grid grid-cols-3 border-b bg-background">
             {tabs.map(([k, label]) => (
               <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 py-3 text-sm font-semibold ${tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>{label}</button>
             ))}
@@ -124,7 +124,6 @@ function LessonView() {
               <button onClick={() => saveNote(lesson.id, note)} className="btn-primary mt-2">Save note</button>
             </div>
           )}
-          {tab === "quiz" && <p className="p-6 text-center text-sm text-muted-foreground">Quiz for this lesson will be added soon.</p>}
           <div className="px-4 py-4 lg:hidden">
             <h1 className="font-display text-lg font-bold text-primary">{course.title}</h1>
             <p className="text-sm text-muted-foreground">Lecture {idx + 1} of {all.length} · {lesson.title}</p>

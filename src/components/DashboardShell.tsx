@@ -21,7 +21,6 @@ export function DashboardShell({ children, name, tab, onTab }: { children: React
           <Button variant="ghost" onClick={() => { onTab("History"); setOpen(false); }} className={`h-11 w-full justify-start hover:bg-primary-foreground/15 hover:text-primary-foreground ${tab === "History" ? "bg-primary-foreground/15" : ""}`}><History /> History</Button>
           <p className="px-3 pb-2 pt-6 text-xs font-semibold uppercase opacity-70">Browse</p>
           <Button asChild variant="ghost" className="h-11 w-full justify-start hover:bg-primary-foreground/15 hover:text-primary-foreground"><Link to="/courses"><BookOpen /> Courses</Link></Button>
-          <Button variant="ghost" onClick={() => { onTab("My Exams"); setOpen(false); }} className="h-11 w-full justify-start hover:bg-primary-foreground/15 hover:text-primary-foreground"><GraduationCap /> My Exams</Button>
           <Button asChild variant="ghost" className="h-11 w-full justify-start hover:bg-primary-foreground/15 hover:text-primary-foreground"><Link to="/packages"><Package /> Packages</Link></Button>
         </nav>
         <div className="m-3 flex items-center gap-3 rounded-lg border border-primary-foreground/20 p-3">

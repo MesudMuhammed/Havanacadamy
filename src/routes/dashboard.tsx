@@ -24,7 +24,7 @@ export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
 });
 
-const TABS = ["My Courses", "My Exams", "My Packages", "History"] as const;
+const TABS = ["My Courses", "My Packages", "History"] as const;
 const BADGE: Record<OrderStatus, string> = {
   pending: "bg-accent/20 text-accent-foreground",
   approved: "bg-primary/15 text-primary",
