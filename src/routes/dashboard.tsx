@@ -24,7 +24,7 @@ export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
 });
 
-const TABS = ["My Courses", "My Exams", "My Packages", "History"] as const;
+const TABS = ["My Courses", "My Packages", "History"] as const;
 const BADGE: Record<OrderStatus, string> = {
   pending: "bg-accent/20 text-accent-foreground",
   approved: "bg-primary/15 text-primary",
@@ -97,14 +97,6 @@ function Dashboard() {
                 <Button asChild variant="outline" className="mt-4 w-full"><Link to="/courses/$courseId" params={{ courseId: c.id }}>Details</Link></Button></div>
               </div>
             ))}
-          </div>
-        )}
-
-        {tab === "My Exams" && (
-          <div className="mt-5 rounded-xl border bg-card p-6 text-sm">
-            <p className="text-muted-foreground">No exams taken yet.</p>
-            <div className="mt-3 flex gap-2">
-            </div>
           </div>
         )}
 

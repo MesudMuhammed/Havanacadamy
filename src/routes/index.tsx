@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const STATS = [["544", "Courses"], ["110", "Exams"], ["3.1K", "Schools"], ["60", "Instructors"]];
+const STATS = [["544", "Courses"], ["3.1K", "Schools"], ["60", "Instructors"]];
 const STUDENT_AUDIO = [
   { name: "Aman", place: "Lideta Campus, AA University", url: amanAudio },
   { name: "Blal", place: "Arsi University", url: blalAudio },
@@ -67,7 +67,6 @@ function Home() {
             <p className="mt-4 text-lg">We bring schools in to the hand of students!</p>
             <p className="mt-1 text-sm opacity-90">Learn from industry Experts and Enhance your skills</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/courses" className="rounded-md border border-primary-foreground px-5 py-3 text-sm font-medium">Explore Exams</Link>
               <Link to="/packages" className="rounded-md bg-destructive px-5 py-3 text-sm font-medium text-destructive-foreground">Explore Packages</Link>
               <Link to="/courses" className="rounded-md bg-background px-5 py-3 text-sm font-medium text-primary">Explore Courses</Link>
             </div>
