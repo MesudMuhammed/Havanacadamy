@@ -20,6 +20,7 @@ export type Database = {
           kind: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           kind: string
@@ -40,6 +41,7 @@ export type Database = {
           sort: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -67,6 +69,7 @@ export type Database = {
           title: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
           created_at?: string
@@ -113,6 +116,7 @@ export type Database = {
           university: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           course_ids?: string[]
@@ -153,6 +157,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -175,6 +180,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
