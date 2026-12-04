@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Online learning for Ethiopian students." },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Havan Academy" },
-      { name: "author", content: "Abay Technologies" },
+      { name: "author", content: "Havan Academy" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

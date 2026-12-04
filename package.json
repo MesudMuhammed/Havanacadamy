@@ -1,7 +1,7 @@
 {
   "name": "havan-academy",
-  "description": "Havan Academy — online freshman courses for Ethiopian university students. Built by Abay Technologies.",
-  "author": "Abay Technologies",
+  "description": "Havan Academy — online freshman courses for Ethiopian university students.",
+  "author": "Havan Academy",
   "private": true,
   "sideEffects": false,
   "type": "module",

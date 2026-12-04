@@ -2,7 +2,7 @@
 
 ### Your Ultimate Source for Educational Needs.
 
-Developed and maintained by **Abay Technologies**.
+Developed and maintained by **Havan Academy**.
 
 Havan Academy is an online learning platform designed to make quality educational resources more accessible to Ethiopian students. It brings courses, structured lessons, learning materials, and student management into one digital learning environment.
 
@@ -122,4 +122,4 @@ Havan Academy aims to create an accessible, organized, and engaging digital lear
 **Havan Academy**  
 *Learn. Grow. Achieve.*
 
-© Abay Technologies. All rights reserved.
+© Havan Academy. All rights reserved.
