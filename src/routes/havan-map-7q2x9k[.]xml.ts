@@ -11,7 +11,7 @@ import { COURSES } from "@/data/courses";
 import { PACKAGES } from "@/data/site";
 
 // Unlisted sitemap URL: submitted only in Google Search Console, not linked in robots.txt.
-const BASE_URL = "https://uuuuuu1.lovable.app";
+const BASE_URL = "https://havanacadamy.vercel.app";
 
 export const Route = createFileRoute("/havan-map-7q2x9k.xml")({
   staticData: { sitemap: false },

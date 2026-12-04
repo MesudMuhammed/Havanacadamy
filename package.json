@@ -1,5 +1,7 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "havan-academy",
+  "description": "Havan Academy — online freshman courses for Ethiopian university students. Built by Abay Technologies.",
+  "author": "Abay Technologies",
   "private": true,
   "sideEffects": false,
   "type": "module",
